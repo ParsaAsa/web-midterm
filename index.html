@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هوای شهر من</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="page-header">
+      <h1>هوای شهر من</h1>
+    </header>
+
+    <!-- Fallback message when JavaScript is disabled in the browser -->
+    <noscript>
+      <p class="status-message is-error">برای مشاهده وضعیت هوا، فعال بودن جاوااسکریپت در مرورگر الزامی است.</p>
+    </noscript>
+
+    <!-- City search form with text input and submit button -->
+    <section class="search-section" aria-label="جستجوی شهر">
+      <form id="search-form" class="search-form" novalidate>
+        <label for="city-input" class="visually-hidden">نام شهر</label>
+        <input
+          id="city-input"
+          class="city-input"
+          name="city"
+          type="text"
+          placeholder="نام شهر را به فارسی یا انگلیسی وارد کنید..."
+          autocomplete="off"
+        >
+        <button id="search-btn" class="search-btn" type="submit">جستجو</button>
+      </form>
+    </section>
+
+    <!-- Dedicated area for status messages, validation errors, and cache notices -->
+    <section id="status-message" class="status-message" role="status" aria-live="polite" hidden></section>
+
+    <!-- Container for disambiguation buttons when multiple matching cities are found -->
+    <section id="city-selection" class="city-selection" aria-label="انتخاب شهر" hidden></section>
+
+    <!-- Main current weather card toggled between day and night classes -->
+    <article id="current-weather" class="current-weather" aria-label="هوای فعلی" hidden></article>
+
+    <!-- Seven-day forecast container -->
+    <section id="forecast-section" class="forecast-section" aria-label="پیش‌بینی هفت روز" hidden>
+      <h2>پیش‌بینی هفت روز</h2>
+      <div id="forecast-list" class="forecast-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
