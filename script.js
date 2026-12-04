@@ -59,6 +59,22 @@ function formatTemperature(celsiusValue) {
   return `${Math.round(num)}°C`;
 }
 
+// Create an isolated LTR element so temperature and unit never flip in RTL text
+function createTemperatureSpan(celsiusValue) {
+  const span = document.createElement("span");
+  span.className = "temp-value";
+  span.textContent = formatTemperature(celsiusValue);
+  return span;
+}
+
+// Build a label element followed by an isolated temperature span
+function createLabeledTemperature(labelText, celsiusValue) {
+  const wrapper = document.createElement("span");
+  wrapper.appendChild(document.createTextNode(`${labelText}: `));
+  wrapper.appendChild(createTemperatureSpan(celsiusValue));
+  return wrapper;
+}
+
 // Update the unit toggle button label to reflect the active unit
 function updateUnitButtonLabel() {
   unitToggleBtn.textContent = currentUnit === "C" ? "واحد دما: °C (تغییر به °F)" : "واحد دما: °F (تغییر به °C)";
@@ -323,8 +339,7 @@ function renderCurrentWeather(city, currentData, isStale) {
   const iconSpan = document.createElement("span");
   iconSpan.textContent = weatherInfo.icon;
 
-  const tempSpan = document.createElement("span");
-  tempSpan.textContent = formatTemperature(currentData.temperature_2m);
+  const tempSpan = createTemperatureSpan(currentData.temperature_2m);
 
   const descSpan = document.createElement("span");
   descSpan.textContent = weatherInfo.label;
@@ -336,8 +351,7 @@ function renderCurrentWeather(city, currentData, isStale) {
   const detailsDiv = document.createElement("div");
   detailsDiv.className = "current-details";
 
-  const apparentSpan = document.createElement("span");
-  apparentSpan.textContent = `دمای احساسی: ${formatTemperature(currentData.apparent_temperature)}`;
+  const apparentSpan = createLabeledTemperature("دمای احساسی", currentData.apparent_temperature);
 
   const humiditySpan = document.createElement("span");
   humiditySpan.textContent = `رطوبت: ${currentData.relative_humidity_2m}%`;
@@ -383,11 +397,8 @@ function renderForecast(dailyData) {
     const tempsEl = document.createElement("div");
     tempsEl.className = "forecast-temps";
 
-    const maxEl = document.createElement("span");
-    maxEl.textContent = `بیشینه: ${formatTemperature(maxTemps[i])}`;
-
-    const minEl = document.createElement("span");
-    minEl.textContent = `کمینه: ${formatTemperature(minTemps[i])}`;
+    const maxEl = createLabeledTemperature("بیشینه", maxTemps[i]);
+    const minEl = createLabeledTemperature("کمینه", minTemps[i]);
 
     tempsEl.appendChild(maxEl);
     tempsEl.appendChild(minEl);
