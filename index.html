@@ -10,6 +10,10 @@
   <main class="app-container">
     <header class="page-header">
       <h1>هوای شهر من</h1>
+      <!-- Temperature unit toggle persisted across reloads -->
+      <button id="unit-toggle-btn" class="unit-toggle-btn" type="button" aria-label="تغییر یکای دما">
+        واحد دما: °C
+      </button>
     </header>
 
     <!-- Fallback message when JavaScript is disabled in the browser -->
@@ -31,6 +35,9 @@
         >
         <button id="search-btn" class="search-btn" type="submit">جستجو</button>
       </form>
+
+      <!-- Last five viewed cities rendered as quick-access buttons -->
+      <div id="recent-cities" class="recent-cities" aria-label="پنج شهر اخیر" hidden></div>
     </section>
 
     <!-- Dedicated area for status messages, validation errors, and cache notices -->
