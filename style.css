@@ -33,9 +33,13 @@ body {
   margin: 0 auto;
 }
 
-/* Top page title */
+/* Top page title and temperature unit switch */
 .page-header {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 20px;
 }
 
@@ -44,12 +48,24 @@ body {
   font-size: clamp(1.4rem, 3vw, 1.9rem);
 }
 
+/* Button for toggling between Celsius and Fahrenheit */
+.unit-toggle-btn {
+  padding: 8px 14px;
+  border: 1px solid #0284c7;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #0284c7;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 /* Search form layout */
 .search-form {
   display: flex;
   gap: 10px;
   max-width: 560px;
-  margin: 0 auto 16px;
+  margin: 0 auto 12px;
 }
 
 /* City query input field */
@@ -79,6 +95,32 @@ body {
 .search-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Row of up to five recently viewed city buttons */
+.recent-cities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 720px;
+  margin: 0 auto 18px;
+}
+
+.recent-label {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.recent-city-btn {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 0.85rem;
+  cursor: pointer;
 }
 
 /* Status, error, and cache notice banner */
@@ -148,9 +190,27 @@ body {
   margin-bottom: 16px;
 }
 
+.current-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Stale data badge shown when offline fallback cache is displayed */
+.stale-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: #f59e0b;
+  color: #111827;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
 .current-temp-box {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
   font-size: 2rem;
   font-weight: bold;
