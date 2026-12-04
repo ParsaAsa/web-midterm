@@ -59,18 +59,19 @@ function formatTemperature(celsiusValue) {
   return `${Math.round(num)}°C`;
 }
 
-// Create an isolated LTR element so temperature and unit never flip in RTL text
+// Create an isolated LTR span so temperature and unit never flip in RTL text
 function createTemperatureSpan(celsiusValue) {
   const span = document.createElement("span");
   span.className = "temp-value";
+  span.setAttribute("dir", "ltr");
   span.textContent = formatTemperature(celsiusValue);
   return span;
 }
 
-// Build a label element followed by an isolated temperature span
+// Build a label element followed by an isolated LTR temperature span
 function createLabeledTemperature(labelText, celsiusValue) {
   const wrapper = document.createElement("span");
-  wrapper.appendChild(document.createTextNode(`${labelText}: `));
+  wrapper.textContent = `${labelText}: `;
   wrapper.appendChild(createTemperatureSpan(celsiusValue));
   return wrapper;
 }
